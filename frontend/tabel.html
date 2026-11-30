@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar Peminjaman Alat</title>
+  <link rel="stylesheet" href="./src/output.css">
+</head>
+<body class="bg-gray-50 text-gray-800 min-h-screen p-4 md:p-8 font-sans">
+
+  <div>
+    <main class="flex-1 w-full min-w-0">
+      <div class="max-w-6xl mx-auto space-y-4 sm:space-y-6">
+
+        <header class="bg-sky-100 rounded-lg p-4 sm:p-6 shadow-md text-center space-y-3 sm:space-y-4">
+          <section class="space-y-1 sm:space-y-2">
+            <h1 class="font-bold text-2xl sm:text-4xl text-slate-900 font-poppins">
+              Peminjaman Alat
+            </h1>
+            <p class="text-xs sm:text-base text-slate-600 font-sans">
+              Daftar Data Alat, Kategori, dan Peminjaman
+            </p>
+          </section>
+
+            <nav class="w-full overflow-x-auto pt-2 pb-1 scrollbar-none">
+            <ul class="flex justify-start sm:justify-center space-x-2 sm:space-x-4 font-medium text-xs sm:text-sm min-w-max px-2">
+              <li>
+                <a href="tabel.html" class="rounded-md px-3 sm:px-4 py-1.5 sm:py-2 bg-sky-700 text-white font-bold inline-block shadow">tabel alat</a>
+              </li>
+               <li>
+                <a href="tabel_kategori.html" class="rounded-md px-3 sm:px-4 py-1.5 sm:py-2 bg-sky-700 text-white font-bold inline-block shadow">tabel kategori</a>
+              </li>
+        
+              <li>
+                <a href="tabel_p.html" class="rounded-md px-3 sm:px-4 py-1.5 sm:py-2 bg-sky-700 text-white font-bold inline-block shadow">tabel peminjaman</a>
+              </li>
+             
+            </ul>
+          </nav>
+        </header>
+
+        <!-- Area Notifikasi -->
+        <div id="message-area"></div>
+
+        <!-- TABEL DAFTAR ALAT -->
+        <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+          <div class="p-5 border-b border-gray-200">
+            <h2 class="font-bold text-lg text-gray-800">Daftar Alat Tersedia</h2>
+          </div>
+          <div class="flex justify-end mb-4">
+            <a href="alat.html" class="rounded-md px-3 sm:px-4 py-1.5 sm:py-2 bg-sky-700 text-white font-bold inline-block shadow">tambah alat</a>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-gray-50 border-b border-gray-200 text-gray-600 uppercase text-xs font-semibold">
+                  <th class="py-3.5 px-6">No</th>
+                  <th class="py-3.5 px-6">Nama Alat</th>
+                  <th class="py-3.5 px-6">Kategori</th>
+                  <th class="py-3.5 px-6">Kondisi</th>
+                  <th class="py-3.5 px-6">Stok</th>
+                  <th class="py-3.5 px-6">Lokasi</th>
+                  <th class="py-3.5 px-6 text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="alat-list" class="divide-y divide-gray-100">
+                <tr>
+                  <td colspan="7" class="py-4 px-6 text-center text-gray-500">Memuat data alat...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+       
+
+       
+
+      </div>
+    </main>
+  </div>
+
+  <!-- update alat -->
+  <div id="modal-alat" style="display: none;" class="fixed inset-0 bg-black/50 items-center justify-center z-50 p-4 overflow-y-auto">
+    <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-200 w-full max-w-md mx-auto my-8">
+      <div class="flex justify-between items-center mb-4 border-b border-gray-100 pb-3">
+        <h2 class="text-lg font-bold text-gray-800">Update Data Alat</h2>
+        <button type="button" onclick="tutupModal('modal-alat')" class="text-gray-400 hover:text-gray-700 font-bold text-xl leading-none">&times;</button>
+      </div>
+      <form id="form-update-alat" class="space-y-4">
+        <input type="hidden" id="update_id_alat">
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Nama Alat *</label>
+          <input type="text" id="update_nama_alat" required class="w-full border border-gray-300 rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none">
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Kategori *</label>
+          <select id="update_id_kategori_alat" required class="w-full border border-gray-300 rounded-lg px-4 py-2 text-sm bg-white focus:ring-2 focus:ring-sky-500 focus:outline-none">
+            <option value="" disabled selected>-- Pilih Kategori --</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Kondisi</label>
+          <input type="text" id="update_kondisi" class="w-full border border-gray-300 rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none">
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Lokasi</label>
+          <input type="text" id="update_lokasi" class="w-full border border-gray-300 rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none">
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Stok *</label>
+          <input type="number" id="update_stok" required min="0" class="w-full border border-gray-300 rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none">
+        </div>
+
+        <div class="pt-2 flex justify-end gap-2">
+          <button type="button" onclick="tutupModal('modal-alat')" class="px-4 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-100 transition">Batal</button>
+          <button type="submit" class="bg-sky-700 hover:bg-sky-800 text-white font-medium px-5 py-2 rounded-lg text-sm shadow-sm transition">Simpan Perubahan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- update kategori -->
+  <div id="modal-kategori" style="display: none;" class="fixed inset-0 bg-black/50 items-center justify-center z-50 p-4 overflow-y-auto">
+    <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-200 w-full max-w-md mx-auto my-8">
+      <div class="flex justify-between items-center mb-4 border-b border-gray-100 pb-3">
+        <h2 class="text-lg font-bold text-gray-800">Update Data Kategori</h2>
+        <button type="button" onclick="tutupModal('modal-kategori')" class="text-gray-400 hover:text-gray-700 font-bold text-xl leading-none">&times;</button>
+      </div>
+      <form id="form-update-kategori" class="space-y-4">
+        <input type="hidden" id="update_id_kategori">
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Nama Kategori *</label>
+          <input type="text" id="update_nama_kategori" required class="w-full border border-gray-300 rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none">
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Deskripsi Kategori</label>
+          <textarea id="update_deskripsi" rows="3" class="w-full border border-gray-300 rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none"></textarea>
+        </div>
+
+        <div class="pt-2 flex justify-end gap-2">
+          <button type="button" onclick="tutupModal('modal-kategori')" class="px-4 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-100 transition">Batal</button>
+          <button type="submit" class="bg-sky-700 hover:bg-sky-800 text-white font-medium px-5 py-2 rounded-lg text-sm shadow-sm transition">Update Kategori</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- update peminjaman -->
+  <div id="modal-peminjaman" style="display: none;" class="fixed inset-0 bg-black/50 items-center justify-center z-50 p-4 overflow-y-auto">
+    <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-200 w-full max-w-md mx-auto my-8">
+      <div class="flex justify-between items-center mb-4 border-b border-gray-100 pb-3">
+        <h2 class="text-lg font-bold text-gray-800">Update Data Peminjaman</h2>
+        <button type="button" onclick="tutupModal('modal-peminjaman')" class="text-gray-400 hover:text-gray-700 font-bold text-xl leading-none">&times;</button>
+      </div>
+      <form id="form-update-peminjaman" class="space-y-4">
+        <input type="hidden" id="update_id_peminjaman">
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Alat *</label>
+          <select id="update_id_alat_peminjaman" required class="w-full border border-gray-300 rounded-lg px-4 py-2 text-sm bg-white focus:ring-2 focus:ring-sky-500 focus:outline-none">
+            <option value="" disabled selected>-- Pilih Alat --</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Nama Peminjam *</label>
+          <input type="text" id="update_nama_peminjam" required class="w-full border border-gray-300 rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none">
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Kelas</label>
+          <input type="text" id="update_kelas" class="w-full border border-gray-300 rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none">
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Tanggal Pinjam *</label>
+            <input type="date" id="update_tanggal_pinjam" required class="w-full border border-gray-300 rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none">
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Tanggal Kembali</label>
+            <input type="date" id="update_tanggal_kembali" class="w-full border border-gray-300 rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Jumlah *</label>
+            <input type="number" id="update_jumlah" required min="1" class="w-full border border-gray-300 rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none">
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Status *</label>
+            <select id="update_status" required class="w-full border border-gray-300 rounded-lg px-4 py-2 text-sm bg-white focus:ring-2 focus:ring-sky-500 focus:outline-none">
+              <option value="" disabled selected>-- Pilih Status --</option>
+              <option value="terlambat">terlambat</option>
+              <option value="Dipinjam">Dipinjam</option>
+              <option value="Dikembalikan">Dikembalikan</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="pt-2 flex justify-end gap-2">
+          <button type="button" onclick="tutupModal('modal-peminjaman')" class="px-4 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-100 transition">Batal</button>
+          <button type="submit" class="bg-sky-700 hover:bg-sky-800 text-white font-medium px-5 py-2 rounded-lg text-sm shadow-sm transition">Update Peminjaman</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
